@@ -1,39 +1,79 @@
-﻿namespace Pibd_22_Zacharov.K.S_OTP
+﻿namespace Pibd_22_Zacharov.K.S_OTP;
+
+partial class MainForm
 {
-    partial class MainForm
+    private System.ComponentModel.IContainer components = null;
+
+    protected override void Dispose(bool disposing)
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
-        private System.ComponentModel.IContainer components = null;
-
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
-        protected override void Dispose(bool disposing)
+        if (disposing && (components != null))
         {
-            if (disposing && (components != null))
-            {
-                components.Dispose();
-            }
-            base.Dispose(disposing);
+            components.Dispose();
         }
-
-        #region Windows Form Designer generated code
-
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
-        private void InitializeComponent()
-        {
-            this.components = new System.ComponentModel.Container();
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Text = "MainForm";
-        }
-
-        #endregion
+        base.Dispose(disposing);
     }
+
+    #region Windows Form Designer generated code
+
+    private void InitializeComponent()
+    {
+        menuStripMain = new MenuStrip();
+        menuItemReferenceBooks = new ToolStripMenuItem();
+        menuItemFlights = new ToolStripMenuItem();
+        menuItemAircrafts = new ToolStripMenuItem();
+        menuItemOperations = new ToolStripMenuItem();
+        menuItemFlightOperations = new ToolStripMenuItem();
+        menuItemDailySales = new ToolStripMenuItem();
+        menuItemReports = new ToolStripMenuItem();
+        menuStripMain.SuspendLayout();
+        SuspendLayout();
+        menuStripMain.Items.AddRange(new ToolStripItem[] { menuItemReferenceBooks, menuItemOperations, menuItemReports });
+        menuStripMain.Location = new Point(0, 0);
+        menuStripMain.Name = "menuStripMain";
+        menuStripMain.Size = new Size(800, 24);
+        menuStripMain.TabIndex = 0;
+        menuItemReferenceBooks.DropDownItems.AddRange(new ToolStripItem[] { menuItemFlights, menuItemAircrafts });
+        menuItemReferenceBooks.Name = "menuItemReferenceBooks";
+        menuItemReferenceBooks.Text = "Справочники";
+        menuItemFlights.Name = "menuItemFlights";
+        menuItemFlights.Text = "Рейсы";
+        menuItemFlights.Click += MenuItemFlights_Click;
+        menuItemAircrafts.Name = "menuItemAircrafts";
+        menuItemAircrafts.Text = "Самолеты";
+        menuItemAircrafts.Click += MenuItemAircrafts_Click;
+        menuItemOperations.DropDownItems.AddRange(new ToolStripItem[] { menuItemFlightOperations, menuItemDailySales });
+        menuItemOperations.Name = "menuItemOperations";
+        menuItemOperations.Text = "Операции";
+        menuItemFlightOperations.Name = "menuItemFlightOperations";
+        menuItemFlightOperations.Text = "Выполнение рейсов";
+        menuItemFlightOperations.Click += MenuItemFlightOperations_Click;
+        menuItemDailySales.Name = "menuItemDailySales";
+        menuItemDailySales.Text = "Ежедневные продажи";
+        menuItemDailySales.Click += MenuItemDailySales_Click;
+        menuItemReports.Name = "menuItemReports";
+        menuItemReports.Text = "Отчеты";
+        AutoScaleDimensions = new SizeF(7F, 15F);
+        AutoScaleMode = AutoScaleMode.Font;
+        ClientSize = new Size(800, 450);
+        Controls.Add(menuStripMain);
+        MainMenuStrip = menuStripMain;
+        Name = "MainForm";
+        StartPosition = FormStartPosition.CenterScreen;
+        Text = "Учет работы авиакомпании";
+        menuStripMain.ResumeLayout(false);
+        menuStripMain.PerformLayout();
+        ResumeLayout(false);
+        PerformLayout();
+    }
+
+    #endregion
+
+    private MenuStrip menuStripMain;
+    private ToolStripMenuItem menuItemReferenceBooks;
+    private ToolStripMenuItem menuItemFlights;
+    private ToolStripMenuItem menuItemAircrafts;
+    private ToolStripMenuItem menuItemOperations;
+    private ToolStripMenuItem menuItemFlightOperations;
+    private ToolStripMenuItem menuItemDailySales;
+    private ToolStripMenuItem menuItemReports;
 }

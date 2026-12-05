@@ -3,5 +3,8 @@
 public interface IDailySalesRepository
 {
     IEnumerable<DailySales> GetAll();
-    void Add(DailySales sales);
+
+    IEnumerable<DailySales> GetByFlightOperationId(int flightOperationId);
+
+    void Create(DailySales dailySales);
 }

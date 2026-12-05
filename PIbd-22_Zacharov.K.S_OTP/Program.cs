@@ -1,6 +1,5 @@
-using Autofac;
-using Pibd_22_Zacharov.K.S_OTP;
-
+﻿using Autofac;
+using Serilog;
 
 namespace Pibd_22_Zacharov.K.S_OTP;
 
@@ -12,8 +11,16 @@ internal static class Program
         ApplicationConfiguration.Initialize();
 
         var container = ContainerConfigurator.Configure();
-        using var scope = container.BeginLifetimeScope();
 
-        Application.Run(scope.Resolve<MainForm>());
+        try
+        {
+            using var scope = container.BeginLifetimeScope();
+            Application.Run(scope.Resolve<MainForm>());
+        }
+        finally
+        {
+            container.Dispose();
+            Log.CloseAndFlush();
+        }
     }
 }
