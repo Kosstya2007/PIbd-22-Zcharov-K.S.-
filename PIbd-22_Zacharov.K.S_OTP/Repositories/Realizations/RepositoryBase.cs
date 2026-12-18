@@ -13,34 +13,4 @@ public abstract class RepositoryBase
     protected DataContext DataContext { get; }
 
     protected ILogger Logger { get; }
-
-    protected TResult Query<TResult>(string operation, Func<TResult> query)
-    {
-        try
-        {
-            return query();
-        }
-        catch (Exception exception)
-        {
-            Logger.LogError(exception, "Ошибка при выполнении операции: {Operation}", operation);
-            throw;
-        }
-    }
-
-    protected void Execute(string operation, Action command)
-    {
-        try
-        {
-            command();
-        }
-        catch (Exception exception)
-        {
-            Logger.LogError(exception, "Ошибка при выполнении операции: {Operation}", operation);
-            throw;
-        }
-        finally
-        {
-            DataContext.ChangeTracker.Clear();
-        }
-    }
 }

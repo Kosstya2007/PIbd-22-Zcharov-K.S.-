@@ -1,7 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
-
 namespace Pibd_22_Zacharov.K.S_OTP;
 
 public class DailySalesRepository(DataContext dataContext, ILogger<DailySalesRepository> logger)
@@ -9,32 +8,50 @@ public class DailySalesRepository(DataContext dataContext, ILogger<DailySalesRep
 {
     public IEnumerable<DailySales> GetAll()
     {
-        var dailySales = Query(
-            "получение списка ежедневных продаж",
-            () => DataContext.DailySalesRecords.AsNoTracking().OrderBy(sales => sales.Date).ToList());
+        try
+        {
+            var dailySales = DataContext.DailySalesRecords
+                .AsNoTracking()
+                .OrderBy(sales => sales.Date)
+                .ToList();
 
-        Logger.LogInformation("Получено записей о продажах: {Count}", dailySales.Count);
+            Logger.LogInformation("Получено записей о продажах: {Count}", dailySales.Count);
 
-        return dailySales;
+            return dailySales;
+        }
+        catch (Exception exception)
+        {
+            Logger.LogError(exception, "Ошибка при получении списка ежедневных продаж");
+            throw;
+        }
     }
 
     public IEnumerable<DailySales> GetByFlightOperationId(int flightOperationId)
     {
         Logger.LogInformation("Получение продаж по выполнению рейса: Id = {FlightOperationId}", flightOperationId);
 
-        var dailySales = Query(
-            "получение продаж по выполнению рейса",
-            () => DataContext.DailySalesRecords
+        try
+        {
+            var dailySales = DataContext.DailySalesRecords
                 .AsNoTracking()
                 .Where(sales => sales.FlightOperationId == flightOperationId)
-                .ToList());
+                .ToList();
 
-        Logger.LogInformation(
-            "Найдено записей о продажах: {Count}, выполнение рейса Id = {FlightOperationId}",
-            dailySales.Count,
-            flightOperationId);
+            Logger.LogInformation(
+                "Найдено записей о продажах: {Count}, выполнение рейса Id = {FlightOperationId}",
+                dailySales.Count,
+                flightOperationId);
 
-        return dailySales;
+            return dailySales;
+        }
+        catch (Exception exception)
+        {
+            Logger.LogError(
+                exception,
+                "Ошибка при получении продаж по выполнению рейса: Id = {FlightOperationId}",
+                flightOperationId);
+            throw;
+        }
     }
 
     public void Create(DailySales dailySales)
@@ -48,12 +65,25 @@ public class DailySalesRepository(DataContext dataContext, ILogger<DailySalesRep
             dailySales.TicketsSold,
             dailySales.Revenue);
 
-        Execute("создание записи о продажах", () =>
+        try
         {
             DataContext.DailySalesRecords.Add(dailySales);
             DataContext.SaveChanges();
-        });
 
-        Logger.LogInformation("Запись о продажах создана: Id = {DailySalesId}", dailySales.Id);
+            Logger.LogInformation("Запись о продажах создана: Id = {DailySalesId}", dailySales.Id);
+        }
+        catch (Exception exception)
+        {
+            Logger.LogError(
+                exception,
+                "Ошибка при создании записи о продажах: выполнение рейса = {FlightOperationId}, дата = {Date}",
+                dailySales.FlightOperationId,
+                dailySales.Date);
+            throw;
+        }
+        finally
+        {
+            DataContext.ChangeTracker.Clear();
+        }
     }
 }
