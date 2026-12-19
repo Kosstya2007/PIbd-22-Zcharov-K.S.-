@@ -3,5 +3,8 @@
 public interface IFlightOperationRepository
 {
     IEnumerable<FlightOperation> GetAll();
-    void Add(FlightOperation operation);
+
+    FlightOperation? GetById(int id);
+
+    void Create(FlightOperation flightOperation);
 }
