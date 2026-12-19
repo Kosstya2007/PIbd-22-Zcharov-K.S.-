@@ -25,6 +25,9 @@ partial class MainForm
         menuItemFlightOperations = new ToolStripMenuItem();
         menuItemDailySales = new ToolStripMenuItem();
         menuItemReports = new ToolStripMenuItem();
+        menuItemReferenceBooksReport = new ToolStripMenuItem();
+        menuItemFlightOperationsReport = new ToolStripMenuItem();
+        menuItemDailySalesReport = new ToolStripMenuItem();
         menuStripMain.SuspendLayout();
         SuspendLayout();
         menuStripMain.Items.AddRange(new ToolStripItem[] { menuItemReferenceBooks, menuItemOperations, menuItemReports });
@@ -50,8 +53,18 @@ partial class MainForm
         menuItemDailySales.Name = "menuItemDailySales";
         menuItemDailySales.Text = "Ежедневные продажи";
         menuItemDailySales.Click += MenuItemDailySales_Click;
+        menuItemReports.DropDownItems.AddRange(new ToolStripItem[] { menuItemReferenceBooksReport, menuItemFlightOperationsReport, menuItemDailySalesReport });
         menuItemReports.Name = "menuItemReports";
         menuItemReports.Text = "Отчеты";
+        menuItemReferenceBooksReport.Name = "menuItemReferenceBooksReport";
+        menuItemReferenceBooksReport.Text = "Справочники (Word)";
+        menuItemReferenceBooksReport.Click += MenuItemReferenceBooksReport_Click;
+        menuItemFlightOperationsReport.Name = "menuItemFlightOperationsReport";
+        menuItemFlightOperationsReport.Text = "Выполнение рейсов и продажи (Excel)";
+        menuItemFlightOperationsReport.Click += MenuItemFlightOperationsReport_Click;
+        menuItemDailySalesReport.Name = "menuItemDailySalesReport";
+        menuItemDailySalesReport.Text = "Продажи по рейсам (PDF)";
+        menuItemDailySalesReport.Click += MenuItemDailySalesReport_Click;
         AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
         ClientSize = new Size(800, 450);
@@ -76,4 +89,7 @@ partial class MainForm
     private ToolStripMenuItem menuItemFlightOperations;
     private ToolStripMenuItem menuItemDailySales;
     private ToolStripMenuItem menuItemReports;
+    private ToolStripMenuItem menuItemReferenceBooksReport;
+    private ToolStripMenuItem menuItemFlightOperationsReport;
+    private ToolStripMenuItem menuItemDailySalesReport;
 }

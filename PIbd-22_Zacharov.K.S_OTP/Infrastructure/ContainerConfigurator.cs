@@ -14,6 +14,7 @@ public static class ContainerConfigurator
 
         RegisterInfrastructure(builder);
         RegisterRepositories(builder);
+        RegisterReports(builder);
         RegisterForms(builder);
 
         return builder.Build();
@@ -42,6 +43,16 @@ public static class ContainerConfigurator
         builder.RegisterType<DailySalesRepository>().As<IDailySalesRepository>();
     }
 
+    private static void RegisterReports(ContainerBuilder builder)
+    {
+        builder.RegisterType<WordBuilder>().AsSelf();
+        builder.RegisterType<ExcelBuilder>().AsSelf();
+        builder.RegisterType<PdfBuilder>().AsSelf();
+        builder.RegisterType<ReferenceBooksWordReport>().AsSelf();
+        builder.RegisterType<FlightOperationsExcelReport>().AsSelf();
+        builder.RegisterType<DailySalesPdfReport>().AsSelf();
+    }
+
     private static void RegisterForms(ContainerBuilder builder)
     {
         builder.RegisterType<MainForm>().AsSelf();
@@ -53,5 +64,8 @@ public static class ContainerConfigurator
         builder.RegisterType<FlightOperationAddForm>().AsSelf();
         builder.RegisterType<DailySalesListForm>().AsSelf();
         builder.RegisterType<DailySalesAddForm>().AsSelf();
+        builder.RegisterType<ReferenceBooksReportForm>().AsSelf();
+        builder.RegisterType<FlightOperationsReportForm>().AsSelf();
+        builder.RegisterType<DailySalesReportForm>().AsSelf();
     }
 }

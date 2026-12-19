@@ -6,12 +6,18 @@ public partial class MainForm : Form
     private readonly Func<AircraftListForm> _aircraftListFormFactory;
     private readonly Func<FlightOperationListForm> _flightOperationListFormFactory;
     private readonly Func<DailySalesListForm> _dailySalesListFormFactory;
+    private readonly Func<ReferenceBooksReportForm> _referenceBooksReportFormFactory;
+    private readonly Func<FlightOperationsReportForm> _flightOperationsReportFormFactory;
+    private readonly Func<DailySalesReportForm> _dailySalesReportFormFactory;
 
     public MainForm(
         Func<FlightListForm> flightListFormFactory,
         Func<AircraftListForm> aircraftListFormFactory,
         Func<FlightOperationListForm> flightOperationListFormFactory,
-        Func<DailySalesListForm> dailySalesListFormFactory)
+        Func<DailySalesListForm> dailySalesListFormFactory,
+        Func<ReferenceBooksReportForm> referenceBooksReportFormFactory,
+        Func<FlightOperationsReportForm> flightOperationsReportFormFactory,
+        Func<DailySalesReportForm> dailySalesReportFormFactory)
     {
         InitializeComponent();
 
@@ -19,6 +25,9 @@ public partial class MainForm : Form
         _aircraftListFormFactory = aircraftListFormFactory;
         _flightOperationListFormFactory = flightOperationListFormFactory;
         _dailySalesListFormFactory = dailySalesListFormFactory;
+        _referenceBooksReportFormFactory = referenceBooksReportFormFactory;
+        _flightOperationsReportFormFactory = flightOperationsReportFormFactory;
+        _dailySalesReportFormFactory = dailySalesReportFormFactory;
     }
 
     private void MenuItemFlights_Click(object sender, EventArgs e)
@@ -43,5 +52,23 @@ public partial class MainForm : Form
     {
         using var dailySalesListForm = _dailySalesListFormFactory();
         dailySalesListForm.ShowDialog(this);
+    }
+
+    private void MenuItemReferenceBooksReport_Click(object sender, EventArgs e)
+    {
+        using var referenceBooksReportForm = _referenceBooksReportFormFactory();
+        referenceBooksReportForm.ShowDialog(this);
+    }
+
+    private void MenuItemFlightOperationsReport_Click(object sender, EventArgs e)
+    {
+        using var flightOperationsReportForm = _flightOperationsReportFormFactory();
+        flightOperationsReportForm.ShowDialog(this);
+    }
+
+    private void MenuItemDailySalesReport_Click(object sender, EventArgs e)
+    {
+        using var dailySalesReportForm = _dailySalesReportFormFactory();
+        dailySalesReportForm.ShowDialog(this);
     }
 }
